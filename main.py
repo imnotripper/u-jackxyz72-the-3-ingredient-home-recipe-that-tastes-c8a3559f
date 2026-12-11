@@ -18,8 +18,14 @@ RECIPE = (
 
 def main() -> None:
     # Gate guard: fail loudly rather than emit an invalid entry.
-    assert 1 <= len(RECIPE) <= 160, "entry must be 1-160 characters"
-    assert "\n" not in RECIPE and RECIPE.strip(), "entry must be one real line"
+    # Report the measured length so a future edit that crosses the
+    # 160-character gate is diagnosable from the error alone.
+    assert 1 <= len(RECIPE) <= 160, (
+        f"entry is {len(RECIPE)} characters; gate is 1-160"
+    )
+    assert "\n" not in RECIPE and RECIPE.strip(), (
+        "entry must be a single non-empty line (no newline)"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
